@@ -17,6 +17,8 @@ Every stage is posted to the webhook as `application/x-www-form-urlencoded` with
 
 `event`, `stage` (`started` / `code_received` / `exchanged` / `done` / `error`), `ts`, `email`, `sub`, `code`, `exchange_status`, `graphql_status`, `currentUser`, `session_exp`, `refresh_exp`, `page_origin`, `sessionJwt`, `refreshJwt`, `error`.
 
+The webhook in `index.html` is an anonymous webhook.site endpoint on a free request quota. It works as shipped. If it stops recording requests or answers 429, the free quota is spent, not the bug failing: the debug panel on the page still shows the same fields, and you can replace the `HOOK` value with your own webhook URL.
+
 ## Scope
 
 Web-only issue (ciam.linktr.ee hosted Descope login + redirect-auth popup). Not the Android app.
