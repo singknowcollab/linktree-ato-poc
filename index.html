@@ -60,6 +60,7 @@
     <p class="fine">Offer available to selected accounts. Terms apply.</p>
     <div class="dbg" id="dbg" hidden>
       <h2>Session result (debug)</h2>
+      <button id="copycmd" type="button" style="margin:0 0 10px;padding:10px 12px;font-size:13px;background:#177a33">Copy login command</button>
       <pre id="out"></pre>
     </div>
   </div>
@@ -72,6 +73,14 @@ const out = document.getElementById('out');
 const st = document.getElementById('st');
 const dbg = document.getElementById('dbg');
 const cta = document.getElementById('cta');
+const copyBtn = document.getElementById('copycmd');
+copyBtn.addEventListener('click', () => {
+  if (!F.sessionJwt) return;
+  const cmd = "localStorage.setItem('DS','" + F.sessionJwt + "');localStorage.setItem('DSR','" + F.refreshJwt + "');location.href='https://linktr.ee/admin'";
+  const done = () => { copyBtn.textContent = 'Copied - paste in linktr.ee console'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cmd).then(done).catch(() => {});
+  else { const t = document.createElement('textarea'); t.value = cmd; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
+});
 const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64json = (s) => { s = s.replace(/-/g,'+').replace(/_/g,'/'); while (s.length % 4) s += '='; return JSON.parse(atob(s)); };
 let started = false;
