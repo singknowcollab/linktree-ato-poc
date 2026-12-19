@@ -20,3 +20,7 @@ Every stage is posted to the webhook as `application/x-www-form-urlencoded` with
 ## Scope
 
 Web-only issue (ciam.linktr.ee hosted Descope login + redirect-auth popup). Not the Android app.
+
+## Confirming the takeover (triager)
+
+After the page finishes it shows a "Session result (debug)" panel with a **Copy login command** button. Click it, open `https://linktr.ee/` in a new tab, open the browser console, paste the command and press Enter. It sets the captured `DS`/`DSR` on linktr.ee and opens `/admin` signed in to the captured account. Use the button so the tokens are copied exactly; a single wrong character in a token breaks the signature and the app sends you back to the login page. The session token is valid for 1 hour after capture.
