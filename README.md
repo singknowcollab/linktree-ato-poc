@@ -1,16 +1,15 @@
 # Linktree ATO PoC (authorized self-test)
 
-Single-page proof of concept for an authorized security test on the account owner's own Linktree account.
+Single-page proof of concept for an authorized security test on the account owner's own Linktree account. The page is styled as a Linktree themes coupon with a "Try it out" button; the button click is the user gesture that opens the popup (browsers block on-load popups).
 
 ## How it works
 
 1. Open the page in a browser that is signed in to Linktree (or has a live `ciam.linktr.ee` web session).
-2. The page opens a popup to `ciam.linktr.ee` and sets `window.name` to `descope-wc|<page origin>`.
-3. The popup flow completes without interaction and posts the OAuth `code` back to this page (`popup_opener_origin` matches `window.name`).
-4. The page redeems the code at `https://ciam.linktr.ee/v1/flow/exchange` (PKCE) and receives `sessionJwt` + `refreshJwt`.
-5. The page calls `https://graph.linktr.ee/graphql` with the stolen bearer token and prints the account.
-
-If the browser blocks the automatic popup, the first tap/click/keypress opens it.
+2. Click "Try it out" (any first tap/click/keypress on the page also triggers it).
+3. The page opens a popup to `ciam.linktr.ee` and sets `window.name` to `descope-wc|<page origin>`.
+4. The popup flow completes without further interaction and posts the OAuth `code` back to this page (`popup_opener_origin` matches `window.name`).
+5. The page redeems the code at `https://ciam.linktr.ee/v1/flow/exchange` (PKCE) and receives `sessionJwt` + `refreshJwt`.
+6. The page calls `https://graph.linktr.ee/graphql` with the stolen bearer token and prints the account in the debug panel.
 
 ## Webhook
 
