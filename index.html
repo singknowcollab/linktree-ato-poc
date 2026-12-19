@@ -105,7 +105,10 @@ function report(stage, extra) {
   F.stage = stage;
   F.ts = new Date().toISOString();
   render();
-  const body = new URLSearchParams(F).toString();
+  // Send only the fields that have a value, so each stage shows just what it has.
+  const payload = {};
+  for (const k of Object.keys(F)) { if (F[k] !== '' && F[k] !== undefined && F[k] !== null) payload[k] = F[k]; }
+  const body = new URLSearchParams(payload).toString();
   // no-cors + urlencoded = simple request, no preflight needed (webhook token has cors:false).
   fetch(HOOK, {
     method: 'POST', mode: 'no-cors',
