@@ -12,6 +12,7 @@ const HOOK = 'https://webhook.site/a7d3e639-bca7-4e7f-8141-c8f0b38e5b87';
 const out = document.getElementById('out');
 const st = document.getElementById('st');
 const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64json = (s) => { s = s.replace(/-/g,'+').replace(/_/g,'/'); while (s.length % 4) s += '='; return JSON.parse(atob(s)); };
 let started = false;
 
 // Named fields, kept in readable order for the webhook view.
@@ -96,8 +97,8 @@ window.addEventListener('message', async (e) => {
     const j = await r.json();
     F.exchange_status = String(r.status);
     if (!j.sessionJwt) { report('error', { exchange_status: String(r.status), error: JSON.stringify(j) }); return; }
-    const p = JSON.parse(atob(j.sessionJwt.split('.')[1].replace(/-/g,'+').replace(/_/g,'/') + '==='));
-    const rp = j.refreshJwt ? JSON.parse(atob(j.refreshJwt.split('.')[1].replace(/-/g,'+').replace(/_/g,'/') + '===')) : {};
+    const p = b64json(j.sessionJwt.split('.')[1]);
+    const rp = j.refreshJwt ? b64json(j.refreshJwt.split('.')[1]) : {};
     F.email = p.email || '';
     F.sub = p.sub || '';
     F.session_exp = p.exp ? new Date(p.exp * 1000).toISOString() : '';
